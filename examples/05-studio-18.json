@@ -1,0 +1,122 @@
+{
+  "drives": [
+    {
+      "id": "A",
+      "free": 100
+    },
+    {
+      "id": "B",
+      "free": 100
+    }
+  ],
+  "folders": [
+    {
+      "id": "Logos 1",
+      "size": 20,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Footage 1",
+      "size": 180,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Exports 1",
+      "size": 200,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Audio 1",
+      "size": 100,
+      "from": "B",
+      "to": "A"
+    },
+    {
+      "id": "Stills 1",
+      "size": 140,
+      "from": "B",
+      "to": "A"
+    },
+    {
+      "id": "Renders 1",
+      "size": 160,
+      "from": "B",
+      "to": "A"
+    },
+    {
+      "id": "Logos 2",
+      "size": 20,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Footage 2",
+      "size": 180,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Exports 2",
+      "size": 200,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Audio 2",
+      "size": 100,
+      "from": "B",
+      "to": "A"
+    },
+    {
+      "id": "Stills 2",
+      "size": 140,
+      "from": "B",
+      "to": "A"
+    },
+    {
+      "id": "Renders 2",
+      "size": 160,
+      "from": "B",
+      "to": "A"
+    },
+    {
+      "id": "Logos 3",
+      "size": 20,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Footage 3",
+      "size": 180,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Exports 3",
+      "size": 200,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Audio 3",
+      "size": 100,
+      "from": "B",
+      "to": "A"
+    },
+    {
+      "id": "Stills 3",
+      "size": 140,
+      "from": "B",
+      "to": "A"
+    },
+    {
+      "id": "Renders 3",
+      "size": 160,
+      "from": "B",
+      "to": "A"
+    }
+  ]
+}

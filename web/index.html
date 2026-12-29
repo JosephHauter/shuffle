@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; worker-src blob:; img-src data:">
+<title>Shuffle · Drive migration planner</title>
+<style>@@STYLE@@</style></head>
+<body>
+<header><div class="wrap row"><div class="brand"><span class="logo" data-icon="shuffle"></span>Shuffle</div><div class="push row"><span class="privacy"><i></i>Local only</span><button id="guide" data-icon="help" class="plain">Guide</button><button id="export" data-icon="out" disabled>Export</button></div></div></header>
+<main class="wrap">
+<section class="heading row"><div><h1>Migration planner</h1><p>Find a move order that fits your drives at every step.</p></div>
+<div class="actions row push"><label class="sample"><span data-icon="box"></span><select aria-label="Example layout" id="samples"><option value="0">Studio swap</option><option value="1">Whole projects</option><option value="2">Split projects</option><option value="3">Retire a drive</option><option value="4">18-folder swap</option><option value="5">30-folder swap</option><option value="6" disabled>Custom layout</option></select><span data-icon="down"></span></label>
+<button class="dark" id="edit" data-icon="edit">Edit layout</button></div></section>
+<div class="shell">
+<section class="left">
+<div class="stage">
+<div class="row stageHead"><div class="live"><span data-icon="disk"></span> Drive simulator</div><div id="stepTag" class="push mono"></div></div>
+<div id="drives"></div>
+<div class="row transport"><button id="reset" aria-label="Restart" data-icon="reset"></button><button aria-label="Previous step" id="prev" data-icon="prev"></button><button aria-label="Play" id="play"></button><button aria-label="Next step" id="next" data-icon="next"></button><input aria-label="Move number" id="seek" type="range" min="0" value="0" max="0"><button id="speed">1×</button></div>
+</div>
+<div id="metrics" class="stats card"></div>
+<div class="card detail" id="detail"></div>
+</section>
+<section class="card right"><div class="row listHead"><h2>Move sequence</h2><div id="status" role="status" class="push"></div></div>
+<div class="switch"><button id="optimal" aria-pressed="true">Optimized</button><button id="baseline" aria-pressed="false">Largest first</button></div>
+<div id="sequence"></div>
+<div id="summary" aria-live="polite"></div>
+</section>
+</div>
+<footer class="row"><span data-icon="lock"></span>Simulation only. Shuffle never moves your files.<button class="plain push" id="about">About & licenses</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="row modalHead"><h2 id="dialogTitle"></h2><button aria-label="Close" data-icon="close" class="plain push" id="close"></button></div><div id="modalBody"></div></dialog>
+<noscript>Enable JavaScript and WebAssembly in a modern browser to use Shuffle.</noscript>
+<script type="application/json" id="examples">@@EXAMPLES@@</script>
+<script type="application/json" id="licenses">@@LICENSES@@</script>
+<script type="text/plain" id="worker">@@WORKER@@</script>
+<script>@@APP@@</script></body></html>

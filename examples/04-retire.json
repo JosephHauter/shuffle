@@ -1,0 +1,37 @@
+{
+  "drives": [
+    {
+      "id": "A",
+      "free": 0
+    },
+    {
+      "id": "B",
+      "free": 500
+    },
+    {
+      "id": "C",
+      "free": 350
+    }
+  ],
+  "folders": [
+    {
+      "id": "Film",
+      "size": 700,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Archive",
+      "size": 200,
+      "from": "B",
+      "to": "C"
+    },
+    {
+      "id": "Library",
+      "size": 220,
+      "from": "C",
+      "to": "C",
+      "pinned": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "drives": [
+    {
+      "id": "A",
+      "free": 100
+    },
+    {
+      "id": "B",
+      "free": 100
+    }
+  ],
+  "folders": [
+    {
+      "id": "Project A",
+      "size": 500,
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "Project B",
+      "size": 600,
+      "from": "B",
+      "to": "A"
+    }
+  ]
+}

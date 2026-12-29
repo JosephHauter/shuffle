@@ -1,0 +1,102 @@
+"""Run from the project root. Optional BROWSER_BIN and SHUFFLE_HTML environment variables."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+import os, tempfile, json, subprocess
+with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
+    browser=pw.chromium.launch(executable_path=os.getenv("BROWSER_BIN"))
+    page=browser.new_page(offline=True,viewport={'width':1280,'height':860})
+    errors=[]
+    page.set_default_timeout(12000)
+    page.on("pageerror",lambda err:errors.append(str(err)))
+    page.on("request",lambda req:errors.append(req.url) if req.url.startswith(('http:','https:')) else None)
+    page.goto(Path(os.getenv("SHUFFLE_HTML","dist/Shuffle.html")).resolve().as_uri())
+    loc=page.locator
+    def ready(s):
+        expect(loc('#status')).to_have_text(s,timeout=12000)
+    def fit():
+        assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+    def choose(i,expected):
+        loc('#samples').select_option(str(i))
+        ready(expected)
+    def send(button,file):
+        with page.expect_file_chooser() as inp:
+            loc(button).first.click()
+        inp.value.set_files(file)
+    ready('Optimal')
+    fit()
+    expect(loc('#sequence .move')).to_have_count(8)
+    for i in range(8):
+        loc('#next').click()
+        expect(loc('#stepTag')).to_have_text('Step %d / 8'%(i+1))
+    expect(loc('#summary')).to_contain_text('All folders')
+    loc('#baseline').click()
+    ready('Stuck')
+    expect(loc('.move')).to_have_count(4)
+    loc('#optimal').click()
+    loc('#speed').click()
+    loc('#play').click()
+    expect(loc('#stepTag')).to_have_text('Step 1 / 8')
+    loc('#play').click()
+    loc('#reset').click()
+    choose(1,'Needs space')
+    expect(loc('#detail')).to_contain_text('500 GB')
+    loc('#split').click()
+    ready('Optimal')
+    expect(loc('.move')).to_have_count(11)
+    choose(3,'Optimal')
+    expect(loc('.move')).to_have_count(2)
+    loc('#export').click()
+    with page.expect_download() as dl:
+        loc('#report').click()
+    path=Path(tmp)/'report.json'
+    dl.value.save_as(path)
+    assert json.loads(path.read_text())['optimized']['total']==900
+    loc('#close').click()
+    page.set_viewport_size({'width':390,'height':844})
+    fit()
+    loc('#edit').click()
+    loc('#new').click()
+    send('#import',path)
+    expect(loc('.folder')).to_have_count(3)
+    loc('#apply').click()
+    ready('Optimal')
+    loc('#edit').click()
+    loc('#new').click()
+    loc('#unit').select_option('B')
+    scan=Path(tmp)/'inventory.json'
+    scan.write_bytes(subprocess.check_output(['go','run','-buildvcs=false','.','scan','examples']))
+    send('.load',scan)
+    expect(loc('.folder')).to_have_count(6)
+    loc('.folder select').nth(1).select_option('1')
+    loc('#apply').click()
+    ready('No fit')
+    loc('#edit').click()
+    loc('.drive input[type=number]').nth(1).fill('10000')
+    loc('#apply').click()
+    ready('Optimal')
+    expect(loc('.move')).to_have_count(1)
+    loc('#edit').click()
+    loc('.folder input[type=checkbox]').first.check()
+    loc('#apply').click()
+    ready('Optimal')
+    expect(loc('.move')).to_have_count(0)
+    loc('#edit').click()
+    loc('.folder input[type=number]').first.fill('-1')
+    loc('#apply').click()
+    expect(loc('#err')).to_contain_text('positive')
+    loc('#cancel').click()
+    choose(0,'Optimal')
+    loc("#edit").click()
+    loc("#new").click()
+    loc("#unit").select_option("B")
+    send(".folderpick",str(Path("examples").resolve()))
+    expect(loc(".folder")).to_have_count(6)
+    loc("#apply").click()
+    ready("Optimal")
+    choose(0,"Optimal")
+    for width in [360,390,768,1024,1440]:
+        page.set_viewport_size({'width':width,'height':820})
+        fit()
+    assert not errors,errors
+    print('PASS: offline WebAssembly, core examples, both strategies, playback, import/export, scan, pin, validation, width checks, no HTTP requests')
+    browser.close()
